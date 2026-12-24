@@ -1,16 +1,39 @@
-# AIDesignerBB — Creative Intelligence Workspace
+# BAABOURA ONE AI — Creative Workspace
 
-Founder – Lead Architect : Baaboura Brahim
+**Founder – Lead Architect:** Baaboura Brahim
 
-## Included
-- Responsive creation workspace, HTML editor, live preview and HTML export.
-- Browser-local project library.
-- Dynamic technology radar API: GitHub releases for major developer/AI projects and Hacker News latest stories. Refreshed on demand; server cache 60 seconds.
-- Integration directory linking to official docs.
-- Serverless AI endpoint for OpenAI, OpenRouter, Anthropic, Google Gemini, Groq and Mistral. Configure provider secrets in Vercel environment variables (OPENAI_API_KEY, OPENROUTER_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, MISTRAL_API_KEY). BYOK is also supported for a single browser session.
+A unified AI creation workspace inspired by publicly observable workflows from Maker, IQX Studio and Uvilno. This is an independent implementation; it does not contain their proprietary source code, private assets, or internal services.
 
-## Deploy
-Import this GitHub repository into Vercel. Runtime: Node.js 20+. Functions are in `/api`.
+## Current implementation in this branch
 
-## Important product boundaries
-This is a functional first platform foundation, not a verified pixel-identical AIDesigner clone. Projects remain local to the browser; there is no multi-user auth or cloud database yet. Integration directory entries are documentation links, not authenticated connections. Live feed refreshes whenever requested and uses public endpoints; it does not guarantee every source is instantaneous or available. AI provider usage can incur charges. Never commit API keys.
+- Responsive branded workspace (dark / gold visual identity).
+- AI-generated HTML documents through OpenAI-compatible providers, Anthropic and Gemini.
+- Provider selection, model selection, browser-session BYOK and server environment secrets.
+- Public website URL inspection with DNS/IP checks intended to block private network targets.
+- Screenshot/image reference input for supported vision providers.
+- Sandboxed live HTML preview, desktop/tablet/mobile widths, editable source, local project save, duplicate/delete and HTML export.
+- Template starting points and integration documentation directory.
+
+## Important boundaries — read before use
+
+This branch is an early working foundation, **not** a pixel-identical Maker/IQX/Uvilno clone and not yet a full-stack app builder.
+
+- The URL inspector reads public HTML structure and visible text; it does not reproduce a private page, bypass login, or guarantee pixel-perfect visual capture.
+- Generated web-app output is a front-end HTML prototype. Cloud database, real authentication, server-side CRUD, payments, collaboration, version approvals and app publishing are not connected yet.
+- Saved projects are stored in the current browser only; they do not sync across devices.
+- The local free-credit counter is a browser demo counter, not a secure server quota.
+- AI inference is not unlimited or guaranteed free. It requires a configured provider key and is subject to that provider's billing, rate limits and availability.
+- Integration directory entries are documentation links, not authenticated connections.
+- Never commit API keys. Prefer server-side environment variables for a shared public deployment.
+
+## Development
+
+- Node.js 20+
+- Static HTML/CSS/JavaScript frontend
+- Vercel serverless functions in /api
+
+Import this repository into Vercel and configure the required provider secrets in the project environment variables. Do not treat a successful static deployment as proof that all platform services are implemented.
+
+## Product specification
+
+See docs/BAABOURA-ONE-AI-SPEC.md for the verified capability map, architecture, phased roadmap and release acceptance tests.
