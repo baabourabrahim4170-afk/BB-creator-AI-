@@ -1,39 +1,27 @@
-# BAABOURA ONE AI — Creative Workspace
+# QORIX Studio — AI SaaS Builder
 
 **Founder – Lead Architect:** Baaboura Brahim
 
-A unified AI creation workspace inspired by publicly observable workflows from Maker, IQX Studio and Uvilno. This is an independent implementation; it does not contain their proprietary source code, private assets, or internal services.
+QORIX Studio is an independent SaaS-building workspace informed by publicly observable IQX Studio workflows. It is not IQX Studio and does not use IQX source code, private assets, or internal services.
 
-## Current implementation in this branch
+## Current working foundation
+- Responsive project workspace and branded interface.
+- Prompt-driven HTML generation through configured OpenAI-compatible providers, Anthropic and Gemini.
+- User-supplied provider key (session storage) or server-side provider secret.
+- Screenshot/image reference for providers that support vision.
+- Sandboxed preview, editable HTML, desktop/tablet/mobile widths, local project save, duplicate/delete and HTML export.
+- Public URL inspection endpoint with DNS/IP checks, for public pages only.
 
-- Responsive branded workspace (dark / gold visual identity).
-- AI-generated HTML documents through OpenAI-compatible providers, Anthropic and Gemini.
-- Provider selection, model selection, browser-session BYOK and server environment secrets.
-- Public website URL inspection with DNS/IP checks intended to block private network targets.
-- Screenshot/image reference input for supported vision providers.
-- Sandboxed live HTML preview, desktop/tablet/mobile widths, editable source, local project save, duplicate/delete and HTML export.
-- Template starting points and integration documentation directory.
+## IQX-oriented product direction
+- SaaS and web/mobile application project creation.
+- Multi-workspace organization, member roles and invitations.
+- Client/reviewer flows, versioned proofs, comments and explicit approvals.
+- Preview before release, GitHub/Figma integration paths.
 
-## Important boundaries — read before use
+## Not yet implemented / not to be represented as live
+This branch is an early foundation, not a complete IQX-equivalent product. Authentication, server database, true multi-tenant isolation, invitations, team sync, comments, versioned approvals, GitHub OAuth, Figma OAuth, server-side CRUD, billing and app publishing are not connected yet. Projects remain in the current browser. The generated output is front-end HTML, not a deployed full-stack SaaS.
 
-This branch is an early working foundation, **not** a pixel-identical Maker/IQX/Uvilno clone and not yet a full-stack app builder.
+AI is not unlimited or guaranteed free. It requires a configured provider key or an owner-funded provider quota and remains subject to billing, rate limits and provider availability. No silent paid fallback is used.
 
-- The URL inspector reads public HTML structure and visible text; it does not reproduce a private page, bypass login, or guarantee pixel-perfect visual capture.
-- Generated web-app output is a front-end HTML prototype. Cloud database, real authentication, server-side CRUD, payments, collaboration, version approvals and app publishing are not connected yet.
-- Saved projects are stored in the current browser only; they do not sync across devices.
-- The local free-credit counter is a browser demo counter, not a secure server quota.
-- AI inference is not unlimited or guaranteed free. It requires a configured provider key and is subject to that provider's billing, rate limits and availability.
-- Integration directory entries are documentation links, not authenticated connections.
-- Never commit API keys. Prefer server-side environment variables for a shared public deployment.
-
-## Development
-
-- Node.js 20+
-- Static HTML/CSS/JavaScript frontend
-- Vercel serverless functions in /api
-
-Import this repository into Vercel and configure the required provider secrets in the project environment variables. Do not treat a successful static deployment as proof that all platform services are implemented.
-
-## Product specification
-
-See docs/BAABOURA-ONE-AI-SPEC.md for the verified capability map, architecture, phased roadmap and release acceptance tests.
+## Run / deploy
+Static HTML/CSS/JavaScript with Vercel serverless functions in /api. Node.js 20+. Configure provider secrets in Vercel environment variables; never commit API keys.
