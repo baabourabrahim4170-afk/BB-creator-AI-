@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const STORE='aidesignerbb.projects.v3',CFG='aidesignerbb.provider.v3',CRED='aidesignerbb.freeCredits.v3';
-const defaultCredits=5;let projects=read(STORE,[]),settings=read(CFG,{}),credits=Number(localStorage.getItem(CRED)??defaultCredits),current=null,mode='Website',workflow='Ultradesign',referenceImage='';
+const defaultCredits=5;let projects=read(STORE,[]),settings=(()=>{try{return JSON.parse(sessionStorage.getItem(CFG)||'{}')}catch{return {}}})(),credits=Number(localStorage.getItem(CRED)??defaultCredits),current=null,mode='Website',workflow='Ultradesign',referenceImage='';
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const templates=[
 {name:'Ecommerce Store',type:'Website',style:'t1',prompt:'Create a premium fashion ecommerce storefront with editorial product imagery, refined navigation, collection grid, product details and cart.'},
