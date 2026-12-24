@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const STORE='qorixstudio.projects.v3',CFG='qorixstudio.provider.v3',CRED='qorixstudio.freeCredits.v3';
+const STORE='samoraai.projects.v3',CFG='samoraai.provider.v3',CRED='samoraai.freeCredits.v3';
 const defaultCredits=5;let projects=read(STORE,[]),settings=(()=>{try{return JSON.parse(sessionStorage.getItem(CFG)||'{}')}catch{return {}}})(),credits=Number(localStorage.getItem(CRED)??defaultCredits),current=null,mode='SaaS',workflow='Ultradesign',referenceImage='';
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const templates=[
@@ -42,7 +42,7 @@ function switchEditor(tab){$$('[data-editor-tab]').forEach(b=>b.classList.toggle
 $$('[data-editor-tab]').forEach(b=>b.onclick=()=>switchEditor(b.dataset.editorTab));
 $$('[data-size]').forEach(b=>b.onclick=()=>{$('#previewSize').value=b.dataset.size;preview()});
 $('#previewSize').onchange=preview;$('#applyCode').onclick=()=>{preview();status('Code appliqué à l’aperçu.')};
-$('#saveProject').onclick=()=>{if(!current)return;current.name=$('#projectName').value.trim()||current.name;current.html=$('#codeEditor').value;current.updated=new Date().toISOString();projects=[current,...projects.filter(p=>p.id!==current.id)];persist();$('#workspaceTitle').textContent=current.name;$('#saveState').textContent='Saved';status('Saved on this device only. Cloud sync is not connected in this release.')};
+$('#saveProject').onclick=()=>{if(!current)return;current.name=$('#projectName').value.trim()||current.name;current.html=$('#codeEditor').value;current.updated=new Date().toISOString();projects=[current,...projects.filter(p=>p.id!==current.id)];persist();$('#workspaceTitle').textContent=current.name;$('#saveState').textContent='Saved';status('Project saved in this browser. Cloud sync is not enabled.')};
 $('#exportProject').onclick=()=>{if(!current)return;const blob=new Blob([$('#codeEditor').value],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(current.name||'BAABOURA ONE AI').replace(/[^a-z0-9-_]/gi,'-')+'.html';a.click();URL.revokeObjectURL(a.href)};
 $('#duplicateProject').onclick=()=>{if(!current)return;const p={...current,id:Date.now(),name:current.name+' copy',updated:new Date().toISOString()};projects.unshift(p);persist();openWorkspace(p)};
 $('#deleteProject').onclick=()=>{if(!current)return;projects=projects.filter(p=>p.id!==current.id);persist();current=null;show('projects')};
