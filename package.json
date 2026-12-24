@@ -1,0 +1,9 @@
+{
+  "name": "aidesignerbb",
+  "version": "2.0.0",
+  "private": true,
+  "description": "AIDesignerBB Creative Intelligence Workspace",
+  "engines": {
+    "node": ">=20"
+  }
+}
