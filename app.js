@@ -25,7 +25,7 @@ $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.m
 $$('[data-workflow]').forEach(b=>b.onclick=()=>setWorkflow(b.dataset.workflow));
 $$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $$('[data-action="home"]').forEach(b=>b.onclick=e=>{e.preventDefault();show('home')});
-$$('[data-action="new"]').forEach(b=>b.onclick=()=>{show('home');setMode('Website');$('#prompt').value='';$('#composer').scrollIntoView({behavior:'smooth',block:'center'})});
+$$('[data-action="new"]').forEach(b=>b.onclick=()=>{show('home');setMode('SaaS');$('#prompt').value='';$('#composer').scrollIntoView({behavior:'smooth',block:'center'})});
 $$('[data-example]').forEach(b=>b.onclick=()=>setPrompt(b.dataset.example));
 $$('[data-suggestion]').forEach(b=>b.onclick=()=>{$('#editPrompt').value=b.dataset.suggestion});
 $$('.nav-group').forEach(g=>g.querySelector('.nav-link').onclick=()=>g.classList.toggle('open'));
