@@ -1,18 +1,16 @@
-# AIDesignerBB
-
-Espace de création web de Baaboura Brahim. Interface responsive avec éditeur HTML, aperçu en direct, projets enregistrés localement, export HTML et génération/modification assistée par IA via une clé personnelle compatible OpenAI Chat Completions.
-
-## Démarrage
-Ouvrir `index.html` dans un navigateur moderne ou publier le dépôt avec GitHub Pages / Netlify / Vercel.
-
-## IA
-Dans Paramètres, saisir un endpoint compatible OpenAI, un identifiant de modèle et une clé API personnelle. La clé est stockée dans le stockage local du navigateur : ne pas utiliser de clé partagée ou sensible. Pour un produit public multi-utilisateur, remplacer ce mode par un backend sécurisé avec secrets serveur, authentification, quotas côté serveur et journalisation.
-
-## Limites de cette première livraison
-- Les projets sont sauvegardés dans le navigateur de l'utilisateur, pas dans une base de données distante.
-- Les crédits sont un compteur local de démonstration, pas un système anti-fraude côté serveur.
-- L'export HTML fonctionne ; le déploiement public automatique n'est pas encore connecté.
-- L'import/clonage direct d'une URL tierce requiert un backend/proxy autorisé et un contrôle des droits ; il n'est pas activé dans cette version.
-- Ce dépôt est une première version fonctionnelle du studio, pas une reproduction pixel-par-pixel certifiée du produit AIDesigner ni une plateforme SaaS complète.
+# AIDesignerBB — Creative Intelligence Workspace
 
 Founder – Lead Architect : Baaboura Brahim
+
+## Included
+- Responsive creation workspace, HTML editor, live preview and HTML export.
+- Browser-local project library.
+- Dynamic technology radar API: GitHub releases for major developer/AI projects and Hacker News latest stories. Refreshed on demand; server cache 60 seconds.
+- Integration directory linking to official docs.
+- Serverless AI endpoint for OpenAI, OpenRouter, Anthropic, Google Gemini, Groq and Mistral. Configure provider secrets in Vercel environment variables (OPENAI_API_KEY, OPENROUTER_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, MISTRAL_API_KEY). BYOK is also supported for a single browser session.
+
+## Deploy
+Import this GitHub repository into Vercel. Runtime: Node.js 20+. Functions are in `/api`.
+
+## Important product boundaries
+This is a functional first platform foundation, not a verified pixel-identical AIDesigner clone. Projects remain local to the browser; there is no multi-user auth or cloud database yet. Integration directory entries are documentation links, not authenticated connections. Live feed refreshes whenever requested and uses public endpoints; it does not guarantee every source is instantaneous or available. AI provider usage can incur charges. Never commit API keys.
