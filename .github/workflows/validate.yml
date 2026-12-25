@@ -1,0 +1,30 @@
+name: Validate BBAIdesigner
+
+on:
+  push:
+    branches:
+      - bbaidesigner-build
+  pull_request:
+    branches:
+      - main
+      - bbaidesigner-build
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check api/ai.js
+          node --check api/inspect-site.js
+      - name: Check required application files
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          test -s README.md
