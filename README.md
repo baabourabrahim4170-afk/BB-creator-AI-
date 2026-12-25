@@ -1,16 +1,18 @@
-# AIDesignerBB — Creative Intelligence Workspace
+# BBAIdesigner — Independent AI creative workspace
 
-Founder – Lead Architect : Baaboura Brahim
+Founder / Lead Architect: Baaboura Brahim.
 
-## Included
-- Responsive creation workspace, HTML editor, live preview and HTML export.
-- Browser-local project library.
-- Dynamic technology radar API: GitHub releases for major developer/AI projects and Hacker News latest stories. Refreshed on demand; server cache 60 seconds.
-- Integration directory linking to official docs.
-- Serverless AI endpoint for OpenAI, OpenRouter, Anthropic, Google Gemini, Groq and Mistral. Configure provider secrets in Vercel environment variables (OPENAI_API_KEY, OPENROUTER_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, MISTRAL_API_KEY). BYOK is also supported for a single browser session.
+## Current working foundation
+- Responsive studio homepage and creation composer.
+- AI generation through configured OpenAI-compatible, OpenAI, OpenRouter, Anthropic, Google Gemini, Groq and Mistral endpoints.
+- Website UI, landing page, mobile app UI, brand kit, logo exploration, campaign creative, infographic and ASCII-art generation workflows (HTML deliverables).
+- Public URL inspection for redesign / authorized website reference workflows.
+- Editable HTML source, live preview, desktop/tablet/mobile preview, save/duplicate/delete and HTML export.
+- Local template gallery, provider directory, browser-local projects, and animated CSS background/effects library.
+- Image reference upload for supported vision-capable providers.
 
-## Deploy
-Import this GitHub repository into Vercel. Runtime: Node.js 20+. Functions are in `/api`.
+## Important boundaries — not yet a complete SaaS
+This branch is an actively developed foundation, not a finished production clone and not a pixel-identical copy of AIDesigner. The following are not implemented or not verified: multi-user authentication, cloud project storage, secure server-side daily credits, payment/subscription management, team collaboration/comments, a 34,000+ reference library, native desktop applications, MCP/API distribution, publishing to custom domains, and automated production monitoring. Projects and the demo credit counter currently live in the browser. Provider calls require valid API keys and may incur charges. Never commit API keys.
 
-## Important product boundaries
-This is a functional first platform foundation, not a verified pixel-identical AIDesigner clone. Projects remain local to the browser; there is no multi-user auth or cloud database yet. Integration directory entries are documentation links, not authenticated connections. Live feed refreshes whenever requested and uses public endpoints; it does not guarantee every source is instantaneous or available. AI provider usage can incur charges. Never commit API keys.
+## Deployment
+The repository is not currently linked to a Vercel project for preview deployment. Node.js 20+ is recommended. Serverless API routes are in /api.
